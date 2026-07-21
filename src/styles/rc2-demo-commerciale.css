@@ -1,0 +1,83 @@
+.rc2-demo-panel { border-color: rgba(0, 163, 255, .28); }
+.rc2-demo-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 22px;
+  background: radial-gradient(circle at top left, rgba(0,107,255,.22), rgba(7,26,46,.92));
+  margin-bottom: 18px;
+}
+.rc2-eyebrow { display:block; color:#00A3FF; font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; margin-bottom:8px; }
+.rc2-demo-hero h3 { margin:0 0 8px; font-size:24px; color:#fff; }
+.rc2-demo-hero p { margin:0; color:#AEBBD0; line-height:1.55; }
+.rc2-demo-score { width:132px; height:132px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(145deg, rgba(0,107,255,.28), rgba(244,176,0,.18)); border:1px solid rgba(255,255,255,.16); box-shadow:0 18px 45px rgba(0,0,0,.28); }
+.rc2-demo-score strong { color:#fff; font-size:38px; line-height:1; }
+.rc2-demo-score span { color:#AEBBD0; font-size:13px; }
+.rc2-demo-score small { color:#F4B000; font-size:10px; text-transform:uppercase; letter-spacing:.08em; margin-top:4px; }
+.rc2-story-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
+.rc2-story-card { padding:16px; border-radius:18px; border:1px solid rgba(255,255,255,.10); background:rgba(9,35,61,.72); display:flex; flex-direction:column; gap:10px; min-height:255px; }
+.rc2-story-head { display:flex; justify-content:space-between; gap:10px; align-items:center; }
+.rc2-story-head > span { width:34px; height:34px; border-radius:12px; display:grid; place-items:center; color:#fff; background:rgba(0,107,255,.22); border:1px solid rgba(0,163,255,.30); font-weight:800; }
+.rc2-story-card h4 { margin:0; color:#fff; font-size:17px; }
+.rc2-story-card p { margin:0; color:#AEBBD0; line-height:1.45; }
+.rc2-story-card small { color:#C9A45C; line-height:1.45; }
+.rc2-kpi-tags { display:flex; gap:7px; flex-wrap:wrap; margin-top:auto; }
+.rc2-kpi-tags i { font-style:normal; font-size:11px; color:#DCE8FF; border:1px solid rgba(255,255,255,.10); border-radius:999px; padding:5px 8px; background:rgba(255,255,255,.04); }
+.rc2-readiness-strip { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-top:16px; }
+.rc2-readiness-item { padding:14px; border-radius:16px; background:rgba(3,17,31,.58); border:1px solid rgba(255,255,255,.09); }
+.rc2-readiness-item strong { display:block; color:#35D06F; font-size:24px; }
+.rc2-readiness-item span { display:block; color:#fff; font-weight:800; margin:2px 0; }
+.rc2-readiness-item small { color:#AEBBD0; line-height:1.35; display:block; }
+@media (max-width: 1180px) { .rc2-story-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .rc2-readiness-strip { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width: 760px) { .rc2-demo-hero { grid-template-columns:1fr; } .rc2-story-grid, .rc2-readiness-strip { grid-template-columns:1fr; } }
+
+/* Inteliora readability hardening - RC2 dark panels */
+.rc2-demo-hero,
+.rc2-story-card,
+.rc2-readiness-item {
+  background: linear-gradient(145deg, rgba(7, 26, 46, 0.96), rgba(12, 42, 72, 0.92)) !important;
+  border-color: rgba(142, 207, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+.rc2-demo-hero h3,
+.rc2-story-card h4,
+.rc2-readiness-item strong,
+.rc2-demo-score strong {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+.rc2-demo-hero p,
+.rc2-story-card p,
+.rc2-story-card small,
+.rc2-readiness-item small,
+.rc2-readiness-item span {
+  color: #dce8ff !important;
+  opacity: 1 !important;
+  line-height: 1.52 !important;
+}
+.rc2-eyebrow,
+.rc2-demo-score span,
+.rc2-demo-score small {
+  color: #8ecfff !important;
+  opacity: 1 !important;
+}
+.rc2-story-card,
+.rc2-readiness-item { overflow: hidden !important; min-width: 0 !important; }
+.rc2-story-card *,
+.rc2-readiness-item * { min-width: 0 !important; overflow-wrap: anywhere; }
+.rc2-story-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+.rc2-story-head .badge,
+.rc2-story-head [class*="badge"] {
+  max-width: 52% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}

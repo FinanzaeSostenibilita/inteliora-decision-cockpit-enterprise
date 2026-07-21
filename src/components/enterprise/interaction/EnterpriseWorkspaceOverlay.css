@@ -1,0 +1,32 @@
+.enterprise-workspace-overlay{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+
+.enterprise-workspace-overlay.edit-mode{
+    cursor:default;
+}
+
+.enterprise-selection-box{
+
+    position:absolute;
+
+    border:2px solid var(--enterprise-primary,#2D6CDF);
+
+    background:rgba(45,108,223,.08);
+
+    pointer-events:none;
+
+    z-index:999;
+
+    border-radius:6px;
+
+    box-sizing:border-box;
+
+    transition:
+        width .08s linear,
+        height .08s linear,
+        left .08s linear,
+        top .08s linear;
+}

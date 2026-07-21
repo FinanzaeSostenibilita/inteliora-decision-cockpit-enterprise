@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Inteliora® Decision Cockpit Enterprise 2.0
+   Sprint B — Enterprise Design Tokens
+   File: src/styles/enterprise-tokens.css
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --int-blue: #006bff;
+  --int-cyan: #00a3ff;
+  --int-gold: #f4b000;
+  --int-gold-soft: #c9a45c;
+  --int-green: #35d06f;
+  --int-red: #ff3b30;
+  --int-orange: #ff8a00;
+  --int-purple: #9b5cff;
+
+  /* Background */
+  --int-bg: #03111f;
+  --int-bg-2: #04182a;
+  --int-bg-3: #061e36;
+
+  /* Surfaces */
+  --int-surface: #071a2e;
+  --int-surface-2: #09233d;
+  --int-surface-3: #0b2b4c;
+  --int-surface-glass: rgba(7, 26, 46, 0.86);
+
+  /* Text */
+  --int-text: #ffffff;
+  --int-text-soft: #dde9ff;
+  --int-muted: #aebbd0;
+  --int-muted-2: #8fa4c2;
+  --int-dark-text: #06174a;
+
+  /* Borders */
+  --int-border: rgba(255, 255, 255, 0.10);
+  --int-border-strong: rgba(255, 255, 255, 0.18);
+  --int-border-blue: rgba(0, 163, 255, 0.34);
+
+  /* Radius */
+  --int-radius-xs: 8px;
+  --int-radius-sm: 10px;
+  --int-radius-md: 14px;
+  --int-radius-lg: 18px;
+  --int-radius-xl: 24px;
+  --int-radius-2xl: 30px;
+  --int-radius-pill: 999px;
+
+  /* Spacing */
+  --int-space-1: 4px;
+  --int-space-2: 8px;
+  --int-space-3: 12px;
+  --int-space-4: 16px;
+  --int-space-5: 20px;
+  --int-space-6: 24px;
+  --int-space-8: 32px;
+  --int-space-10: 40px;
+  --int-space-12: 48px;
+
+  /* Shadows */
+  --int-shadow-sm: 0 10px 24px rgba(0, 0, 0, 0.18);
+  --int-shadow-md: 0 18px 44px rgba(0, 0, 0, 0.24);
+  --int-shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.34);
+  --int-shadow-blue: 0 18px 42px rgba(0, 107, 255, 0.22);
+
+  /* Typography */
+  --int-font: Inter, "Segoe UI", Arial, sans-serif;
+  --int-font-size-xs: 11px;
+  --int-font-size-sm: 12px;
+  --int-font-size-md: 14px;
+  --int-font-size-lg: 16px;
+  --int-font-size-xl: 20px;
+  --int-font-size-2xl: 28px;
+  --int-font-size-3xl: 40px;
+
+  /* Motion */
+  --int-transition-fast: 140ms ease;
+  --int-transition: 180ms ease;
+  --int-transition-slow: 260ms ease;
+
+  /* Layout */
+  --int-sidebar-width: 318px;
+  --int-topbar-height: 72px;
+  --int-page-max: 1680px;
+}

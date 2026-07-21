@@ -1,0 +1,347 @@
+
+/* ==========================================================================
+   Inteliora® Enterprise Theme v2
+   Final additive Design System layer.
+   Import this file LAST in App.jsx.
+   Goal: improve readability, contrast, overflow control and UI consistency
+   without touching React logic or legacy CSS files.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --intel-bg: #03111f;
+  --intel-bg-soft: #06182b;
+  --intel-panel: #071a2e;
+  --intel-panel-2: #09233d;
+  --intel-panel-3: #0d2b4a;
+  --intel-surface: rgba(7, 26, 46, 0.96);
+  --intel-surface-strong: rgba(10, 36, 66, 0.98);
+  --intel-surface-soft: rgba(255, 255, 255, 0.055);
+
+  /* Text */
+  --intel-text: #ffffff;
+  --intel-text-strong: #f8fbff;
+  --intel-text-soft: #dbe8f8;
+  --intel-text-muted: #b8c9dd;
+  --intel-text-subtle: #9fb3cb;
+  --intel-text-inverse: #06182b;
+
+  /* Brand & states */
+  --intel-blue: #006bff;
+  --intel-blue-2: #00a3ff;
+  --intel-gold: #f4b000;
+  --intel-green: #35d06f;
+  --intel-red: #ff4d4f;
+  --intel-orange: #ff8a00;
+  --intel-purple: #9b5cff;
+
+  /* Borders / effects */
+  --intel-border: rgba(255, 255, 255, 0.13);
+  --intel-border-strong: rgba(160, 199, 255, 0.24);
+  --intel-shadow-card: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --intel-shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.22);
+
+  /* Layout tokens */
+  --intel-radius-sm: 10px;
+  --intel-radius-md: 16px;
+  --intel-radius-lg: 22px;
+  --intel-space-1: 4px;
+  --intel-space-2: 8px;
+  --intel-space-3: 12px;
+  --intel-space-4: 16px;
+  --intel-space-5: 24px;
+
+  /* Typography */
+  --intel-font-kpi: clamp(26px, 2.2vw, 38px);
+  --intel-font-h1: clamp(24px, 1.8vw, 32px);
+  --intel-font-h2: clamp(19px, 1.4vw, 24px);
+  --intel-font-title: 17px;
+  --intel-font-body: 14px;
+  --intel-font-small: 12px;
+  --intel-line-tight: 1.15;
+  --intel-line-normal: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Global readability foundation
+   -------------------------------------------------------------------------- */
+html,
+body,
+#root {
+  background: var(--intel-bg);
+  color: var(--intel-text-soft);
+}
+
+body {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Prevent long labels/KPIs from exploding cards */
+:where(.panel, .card, .widget, .tile, .kpi-card, .metric-card, .rc1-card, .rc2-card, .rc3-card, .rc4-card,
+  .dashboard-widget, .m4-card, .m4-agent-tile, .ai-card, .enterprise-card, .enterprise-panel, .ds-card,
+  .table-card, .data-card, .alert-card, .insight-card, .timeline-card, .action-card) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:where(.panel, .card, .widget, .tile, .kpi-card, .metric-card, .rc1-card, .rc2-card, .rc3-card, .rc4-card,
+  .dashboard-widget, .m4-card, .ai-card, .enterprise-card, .enterprise-panel, .ds-card,
+  .table-card, .data-card, .alert-card, .insight-card, .timeline-card, .action-card) :where(p, span, small, em, strong, h1, h2, h3, h4, h5, h6, li, td, th, label, div) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Dark surface text contrast: fixes the current widespread dark-on-dark issue.
+   Uses :where() for low specificity plus targeted inherited color.
+   -------------------------------------------------------------------------- */
+:where([class*="panel"], [class*="card"], [class*="widget"], [class*="tile"], [class*="cockpit"],
+  [class*="dashboard"], [class*="intelligence"], [class*="decision"], [class*="metric"], [class*="kpi"],
+  [class*="readiness"], [class*="freeze"], [class*="timeline"], [class*="action"], [class*="agent"],
+  [class*="alert"], [class*="stream"], [class*="brief"], [class*="center"]) {
+  color: var(--intel-text-soft);
+}
+
+:where([class*="panel"], [class*="card"], [class*="widget"], [class*="tile"], [class*="cockpit"],
+  [class*="dashboard"], [class*="intelligence"], [class*="decision"], [class*="metric"], [class*="kpi"],
+  [class*="readiness"], [class*="freeze"], [class*="timeline"], [class*="action"], [class*="agent"],
+  [class*="alert"], [class*="stream"], [class*="brief"], [class*="center"]) :where(h1, h2, h3, h4, h5, h6, strong, b, .title, .name, .label-title, .widget-title, .panel-title, .card-title) {
+  color: var(--intel-text-strong);
+  line-height: var(--intel-line-tight);
+}
+
+:where([class*="panel"], [class*="card"], [class*="widget"], [class*="tile"], [class*="cockpit"],
+  [class*="dashboard"], [class*="intelligence"], [class*="decision"], [class*="metric"], [class*="kpi"],
+  [class*="readiness"], [class*="freeze"], [class*="timeline"], [class*="action"], [class*="agent"],
+  [class*="alert"], [class*="stream"], [class*="brief"], [class*="center"]) :where(p, li, td, th, label, span, div) {
+  line-height: var(--intel-line-normal);
+}
+
+:where(small, .small, .caption, .subtitle, .description, .desc, .muted, .hint, .eyebrow, .kicker, .meta, .subtext, .text-muted, .secondary) {
+  color: var(--intel-text-muted);
+}
+
+:where(.eyebrow, .kicker, .section-kicker, .overline) {
+  color: #9fd5ff;
+  font-size: var(--intel-font-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* High contrast on known dark panels without changing layout */
+:where(.rc1-production-readiness, .rc2-demo-commerciale, .rc3-enterprise-intelligence, .rc4-enterprise-freeze,
+  .ai-decision-center, .enterprise-intelligence-metrics, .decision-timeline, .ai-action-center,
+  .commercial-wow-hero, .platform-health-center, .production-validation, .demo-dataset-readiness) {
+  color: var(--intel-text-soft);
+}
+
+:where(.rc1-production-readiness, .rc2-demo-commerciale, .rc3-enterprise-intelligence, .rc4-enterprise-freeze,
+  .ai-decision-center, .enterprise-intelligence-metrics, .decision-timeline, .ai-action-center,
+  .commercial-wow-hero, .platform-health-center, .production-validation, .demo-dataset-readiness) :where(h1, h2, h3, h4, strong, b) {
+  color: var(--intel-text-strong);
+}
+
+:where(.rc1-production-readiness, .rc2-demo-commerciale, .rc3-enterprise-intelligence, .rc4-enterprise-freeze,
+  .ai-decision-center, .enterprise-intelligence-metrics, .decision-timeline, .ai-action-center,
+  .commercial-wow-hero, .platform-health-center, .production-validation, .demo-dataset-readiness) :where(p, span, li, div, small) {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Surfaces: keep current design, improve contrast/borders when legacy CSS is weak
+   -------------------------------------------------------------------------- */
+:where(.panel, .card, .widget, .kpi-card, .metric-card, .dashboard-widget, .m4-card, .m4-agent-tile,
+  .enterprise-card, .enterprise-panel, .rc1-card, .rc2-card, .rc3-card, .rc4-card, .ai-card, .insight-card,
+  .timeline-card, .action-card, .alert-card) {
+  border-color: var(--intel-border);
+}
+
+:where(.panel, .card, .widget, .dashboard-widget, .enterprise-panel, .enterprise-card) :where(.body, .content, .widget-body, .panel-body, .card-body) {
+  color: var(--intel-text-soft);
+}
+
+/* --------------------------------------------------------------------------
+   KPI readability
+   -------------------------------------------------------------------------- */
+:where(.kpi-value, .metric-value, .score-value, .value, .number, .amount, .big-number, [class*="value"]) {
+  color: var(--intel-text-strong);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+:where(.kpi-label, .metric-label, .score-label, .label, [class*="label"]) {
+  color: var(--intel-text-muted);
+}
+
+:where(.kpi-trend, .trend, [class*="trend"]) {
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons / controls: contrast and no text clipping
+   -------------------------------------------------------------------------- */
+:where(button, .button, .btn, .toolbar-button, .command-button, .action-button, .ghost-button, .secondary-button) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(button:not(:disabled), .button, .btn, .toolbar-button, .command-button, .action-button) {
+  color: var(--intel-text-strong);
+}
+
+:where(button, .button, .btn, .toolbar-button, .command-button, .action-button) :where(span, strong, small) {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Badges / pills
+   -------------------------------------------------------------------------- */
+:where(.badge, .pill, .tag, .status, [class*="badge"], [class*="pill"], [class*="status"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--intel-text-strong);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+:where(.badge, .pill, .tag, .status, [class*="badge"], [class*="pill"], [class*="status"]) :where(span, small, strong) {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Tables: enforce readable text on both dark and light legacy variants
+   -------------------------------------------------------------------------- */
+:where(table) {
+  color: var(--intel-text-soft);
+}
+
+:where(th) {
+  color: var(--intel-text-strong);
+}
+
+:where(td) {
+  color: var(--intel-text-soft);
+}
+
+:where(.data-table, .enterprise-table, .table, [class*="table"]) :where(th, td, p, span, small, strong) {
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Form controls
+   -------------------------------------------------------------------------- */
+:where(input, select, textarea) {
+  color: var(--intel-text-strong);
+  caret-color: var(--intel-blue-2);
+}
+
+:where(input::placeholder, textarea::placeholder) {
+  color: rgba(216, 230, 248, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   AI Agents compact readability guard
+   -------------------------------------------------------------------------- */
+:where(.m4-agent-compact-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+:where(.m4-agent-tile) {
+  min-height: 112px;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(10, 36, 66, 0.98), rgba(6, 24, 43, 0.96));
+  border: 1px solid var(--intel-border);
+  box-shadow: var(--intel-shadow-soft);
+  color: var(--intel-text-soft);
+}
+
+:where(.m4-agent-tile) :where(.m4-agent-label, strong, h3) {
+  color: var(--intel-text-strong);
+  font-weight: 800;
+}
+
+:where(.m4-agent-tile) :where(.m4-agent-kpi, .m4-agent-value) {
+  color: var(--intel-text-strong);
+  font-weight: 850;
+  font-size: 22px;
+  line-height: 1.05;
+}
+
+:where(.m4-agent-tile) :where(.m4-agent-desc, .m4-agent-meta, small, p) {
+  color: var(--intel-text-muted);
+  line-height: 1.25;
+}
+
+:where(.m4-agent-icon) {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+}
+
+:where(.m4-agent-status) {
+  min-height: 22px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--intel-text-strong);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Topbar/readability guards: do not change structure, only text contrast.
+   -------------------------------------------------------------------------- */
+:where(.topbar, .enterprise-topbar, .shell-topbar, [class*="topbar"]) {
+  color: var(--intel-text-soft);
+}
+
+:where(.topbar, .enterprise-topbar, .shell-topbar, [class*="topbar"]) :where(strong, b, h1, h2, h3, .title, .page-title) {
+  color: var(--intel-text-strong);
+}
+
+:where(.topbar, .enterprise-topbar, .shell-topbar, [class*="topbar"]) :where(small, .subtitle, .meta, .context) {
+  color: var(--intel-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive safety
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  :where(.m4-agent-compact-grid) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --intel-font-body: 13px;
+  }
+
+  :where(.panel, .card, .widget, .dashboard-widget, .enterprise-panel, .enterprise-card) {
+    overflow-x: hidden;
+  }
+
+  :where(button, .button, .btn, .toolbar-button, .command-button, .action-button) {
+    white-space: normal;
+  }
+}

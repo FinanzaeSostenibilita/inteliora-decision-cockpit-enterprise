@@ -1,0 +1,81 @@
+export const rc2DemoSummary = {
+  release: 'RC2',
+  title: 'Demo Commerciale Enterprise',
+  status: 'Commercial ready',
+  score: 97,
+  dataset: '100 aziende demo integrate',
+  narrative: 'Percorso guidato per presentare Inteliora® a CEO, CFO, Credit Manager, ESG Manager, banche e advisor.',
+};
+
+export const rc2StorySteps = [
+  {
+    id: 'executive',
+    title: 'Executive Overview',
+    audience: 'CEO · Board · Direzione Generale',
+    page: 'executive',
+    objective: 'Aprire la demo con score aggregato, ricavi, rischio, opportunità e sintesi AI.',
+    value: 'Mostra subito Inteliora® come cockpit decisionale e non come semplice dashboard BI.',
+    kpis: ['Executive Score', 'Ricavi aggregati', 'Early warning', 'Opportunità AI'],
+  },
+  {
+    id: 'credit',
+    title: 'Credit & Customer Intelligence',
+    audience: 'Credit Manager · CFO · Commerciale',
+    page: 'portfolio',
+    objective: 'Dimostrare monitoraggio fidi, aging, watchlist, rischio cliente e priorità operative.',
+    value: 'Collega dati interni e business information esterna per ridurre insoluti e tempi decisionali.',
+    kpis: ['DSO', 'Scaduto', 'Credit limit', 'Watchlist'],
+  },
+  {
+    id: 'cfo',
+    title: 'CFO Decision Cockpit',
+    audience: 'CFO · Tesoreria · Finance',
+    page: 'financial',
+    objective: 'Evidenziare cash flow, PFN, DSCR, bankability e readiness per finanza strutturata.',
+    value: 'Supporta decisioni su liquidità, debito, pianificazione finanziaria e interlocuzione bancaria.',
+    kpis: ['Cash flow', 'PFN/EBITDA', 'DSCR', 'Bankability'],
+  },
+  {
+    id: 'esg',
+    title: 'ESG & Supply Chain',
+    audience: 'ESG Manager · Procurement · Risk Manager',
+    page: 'esg',
+    objective: 'Mostrare ESG score, supplier risk, gap detector e segnali di compliance.',
+    value: 'Rende operativo il presidio ESG su clienti, fornitori e filiere critiche.',
+    kpis: ['ESG Score', 'Supplier Risk', 'ESG Gap', 'Compliance'],
+  },
+  {
+    id: 'ai',
+    title: 'AI Decision Center',
+    audience: 'CEO · CFO · Credit · Commerciale',
+    page: 'advisor',
+    objective: 'Dimostrare insight, piani azione, priorità commerciali e raccomandazioni AI.',
+    value: 'Trasforma dati dispersi in decisioni operative, task e report direzionali.',
+    kpis: ['AI Brief', 'Action Plan', 'Opportunity Finder', 'Early Warning'],
+  },
+  {
+    id: 'geo',
+    title: 'Geo Intelligence',
+    audience: 'Commerciale · Risk · Direzione',
+    page: 'geo',
+    objective: 'Visualizzare distribuzione territoriale di rischio, ricavi, clienti e opportunità.',
+    value: 'Aiuta a leggere portafoglio e potenziale commerciale per aree geografiche.',
+    kpis: ['Province', 'Cluster', 'Rischio territorio', 'Opportunità area'],
+  },
+  {
+    id: 'board',
+    title: 'Board Report',
+    audience: 'Board · Comitato Credito · Advisor',
+    page: 'reports',
+    objective: 'Chiudere la demo con report, export e sintesi direzionale pronta per il management.',
+    value: 'Rende Inteliora® credibile come piattaforma per decisioni e reporting enterprise.',
+    kpis: ['Report PDF', 'Export', 'Executive Summary', 'Azioni consigliate'],
+  },
+];
+
+export const rc2DatasetReadiness = [
+  ['Aziende demo', 100, 'Anagrafiche italiane integrate nei moduli principali'],
+  ['Settori coperti', 10, 'Manifattura, logistica, alimentare, energia, edilizia, B2B, tecnologia, retail, chimica, meccanica'],
+  ['Moduli collegati', 8, 'Executive, Credit, Customer, CFO, CEO, ESG, Geo e AI'],
+  ['Report demo', 40, 'Documenti PDF disponibili per simulare export direzionale'],
+];

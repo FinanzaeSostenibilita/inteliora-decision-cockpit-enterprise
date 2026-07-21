@@ -1,0 +1,247 @@
+/* Inteliora® Enterprise 1.0.5 - Sprint 3
+   Workflow simulation, overlap stabilization and final interactive polish. */
+
+:root{
+  --ux3-ink:#06194D;
+  --ux3-ink-2:#102A56;
+  --ux3-muted:#4E607C;
+  --ux3-line:#CFE0F7;
+  --ux3-soft:#F6FAFF;
+  --ux3-accent:#006BFF;
+}
+
+/* Toasts and operational outputs */
+.restored-toast,
+.demo-toast{
+  position:fixed!important;
+  top:86px!important;
+  right:28px!important;
+  z-index:9999!important;
+  max-width:520px!important;
+  border:1px solid rgba(53,208,111,.45)!important;
+  background:linear-gradient(135deg,#052F25,#063A62)!important;
+  color:#FFFFFF!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.35)!important;
+  border-radius:16px!important;
+  padding:14px 18px!important;
+  font-weight:800!important;
+}
+
+.operative-output-card,
+.api-purchase-box,
+.approval-generated-box,
+.approval-email-box,
+.email-draft-preview{
+  width:100%!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  word-break:normal!important;
+  overflow-wrap:anywhere!important;
+}
+.operative-output-card{
+  margin-top:14px!important;
+  border-radius:18px!important;
+  border:1px solid #CFE0F7!important;
+  background:linear-gradient(135deg,#F8FBFF,#EAF4FF)!important;
+  padding:16px!important;
+  display:grid!important;
+  gap:6px!important;
+}
+.operative-output-card span{color:#006BFF!important;font-weight:900!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:.08em!important;}
+.operative-output-card strong{color:var(--ux3-ink)!important;font-size:18px!important;}
+.operative-output-card p{color:var(--ux3-muted)!important;margin:0!important;line-height:1.45!important;}
+.operative-output-card b{color:#0B7A3B!important;}
+
+/* New customer workflow: prevent overlaps */
+.restored-provider-layout,
+.restored-info-grid,
+.new-customer-page .grid.two{
+  align-items:start!important;
+}
+.legacy-request-grid,
+.legacy-api-grid,
+.approval-final-grid,
+.api-purchase-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.legacy-request-grid label,
+.legacy-api-grid label{
+  min-width:0!important;
+  position:relative!important;
+  display:grid!important;
+  gap:6px!important;
+  color:var(--ux3-ink-2)!important;
+  font-weight:800!important;
+}
+.legacy-request-grid input,
+.legacy-request-grid select,
+.legacy-request-grid textarea,
+.legacy-api-grid input,
+.legacy-api-grid select,
+.legacy-api-grid textarea{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.legacy-request-grid .span-two,
+.legacy-api-grid .span-two{
+  grid-column:1 / -1!important;
+}
+.customer-suggestions,
+.suggestion-list,
+.autocomplete-panel{
+  z-index:30!important;
+  max-height:260px!important;
+  overflow:auto!important;
+  background:#FFFFFF!important;
+  border:1px solid var(--ux3-line)!important;
+  box-shadow:0 18px 45px rgba(3,17,31,.22)!important;
+}
+.customer-suggestions button,
+.suggestion-list button,
+.autocomplete-panel button{
+  color:var(--ux3-ink)!important;
+  background:#FFFFFF!important;
+  border-bottom:1px solid #E3EDF9!important;
+}
+
+/* Approval board and action buttons */
+.approval-workflow-board,
+.compact-workflow-board{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.approval-workflow-card{
+  min-width:0!important;
+  text-align:left!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+}
+.approval-workflow-card p,
+.approval-workflow-card b,
+.approval-workflow-card em{
+  overflow-wrap:anywhere!important;
+}
+.approval-manager-actions,
+.report-actions.inline-actions,
+.mini-action-row,
+.credit-file-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  align-items:center!important;
+}
+.approval-manager-actions button,
+.report-actions.inline-actions button,
+.document-request-hero button,
+.legacy-api-card button,
+.credit-file-actions button,
+.review-scheduler button,
+.mini-action-row button{
+  min-height:38px!important;
+  border-radius:12px!important;
+  border:1px solid rgba(0,107,255,.24)!important;
+  background:linear-gradient(135deg,#006BFF,#00A3FF)!important;
+  color:#FFFFFF!important;
+  font-weight:850!important;
+  box-shadow:0 10px 24px rgba(0,107,255,.18)!important;
+  cursor:pointer!important;
+  white-space:normal!important;
+}
+.mini-action-row button{
+  min-height:28px!important;
+  padding:5px 8px!important;
+  font-size:12px!important;
+}
+.approval-manager-actions button:hover,
+.report-actions.inline-actions button:hover,
+.document-request-hero button:hover,
+.legacy-api-card button:hover,
+.credit-file-actions button:hover{
+  transform:translateY(-1px)!important;
+  box-shadow:0 16px 34px rgba(0,107,255,.25)!important;
+}
+
+/* Email box no overflow */
+.compact-email-box{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  gap:14px!important;
+  align-items:center!important;
+  padding:14px!important;
+  border:1px solid var(--ux3-line)!important;
+  background:#F7FBFF!important;
+  border-radius:16px!important;
+  margin-top:14px!important;
+}
+.compact-email-box div{min-width:0!important;}
+.compact-email-box p{margin:4px 0 0!important;overflow-wrap:anywhere!important;}
+.compact-email-box button{white-space:nowrap!important;}
+.email-draft-preview pre{
+  white-space:pre-wrap!important;
+  max-width:100%!important;
+  overflow:auto!important;
+  color:#102A56!important;
+  background:#FFFFFF!important;
+  border:1px solid #D7E6F8!important;
+  border-radius:14px!important;
+  padding:12px!important;
+  font-family:'Segoe UI',Arial,sans-serif!important;
+  line-height:1.45!important;
+}
+
+/* Credit customer file: full interaction polish */
+.credit-file-actions{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+.credit-file-actions button{
+  width:100%!important;
+  justify-content:center!important;
+}
+.credit-timeline-item,
+.generated-activity-item{
+  border:1px solid #D8E7F7!important;
+  background:#FFFFFF!important;
+  color:var(--ux3-ink)!important;
+  border-radius:16px!important;
+  padding:13px 14px!important;
+}
+.credit-timeline-item strong,
+.generated-activity-item strong{color:var(--ux3-ink)!important;}
+.credit-timeline-item p,
+.generated-activity-item p{color:var(--ux3-muted)!important;}
+.generated-activity-list,
+.credit-timeline{display:grid!important;gap:10px!important;}
+
+/* Data table cells can contain buttons/badges without clipping */
+.int-table td,
+.table-wrap td{
+  vertical-align:middle!important;
+  overflow:visible!important;
+}
+.int-table-card,
+.table-wrap{
+  overflow:auto!important;
+}
+
+/* Responsive stabilization */
+@media (max-width:1200px){
+  .approval-workflow-board,
+  .compact-workflow-board{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .credit-file-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media (max-width:760px){
+  .legacy-request-grid,
+  .legacy-api-grid,
+  .approval-final-grid,
+  .api-purchase-grid,
+  .approval-workflow-board,
+  .compact-workflow-board,
+  .credit-file-actions{grid-template-columns:1fr!important;}
+  .compact-email-box{grid-template-columns:1fr!important;}
+  .restored-toast,.demo-toast{left:16px!important;right:16px!important;top:76px!important;}
+}

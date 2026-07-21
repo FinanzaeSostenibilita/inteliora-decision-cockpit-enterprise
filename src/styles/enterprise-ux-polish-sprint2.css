@@ -1,0 +1,477 @@
+/* Inteliora® Enterprise 1.0.5 - Sprint 2
+   Enterprise contrast, KPI, table and button polish.
+   Scope: visual stabilization only, no architecture changes. */
+
+:root{
+  --int-light-ink:#06194D;
+  --int-light-ink-2:#102A56;
+  --int-light-muted:#4E607C;
+  --int-light-line:#CFE0F7;
+  --int-light-soft:#F6FAFF;
+  --int-light-hover:#EAF4FF;
+}
+
+/* Universal readable text on light cards/panels */
+.panel:where(:not(.int-panel)),
+.card,
+.dashboard-card,
+.enterprise-card,
+.configuration-card,
+.admin-card,
+.report-card,
+.approval-card,
+.workflow-card,
+.legacy-api-card,
+.operational-modal-v90,
+.guided-modal-card,
+.guided-topic-card,
+.credit-policy-report-box,
+.policy-document-box,
+.policy-empty-state,
+.policy-timeline-item,
+.v92-region-detail,
+.v92-company-row,
+.cci-modal,
+.admin-config-drawer,
+.credit-policy-suggestions,
+.api-purchase-box,
+.approval-generated-box,
+.approval-email-box,
+.email-draft-preview,
+.operative-output-card,
+.generated-activity-item,
+.empty-activity-state{
+  color:var(--int-light-ink)!important;
+}
+
+.panel:where(:not(.int-panel)) h1,
+.panel:where(:not(.int-panel)) h2,
+.panel:where(:not(.int-panel)) h3,
+.panel:where(:not(.int-panel)) h4,
+.card h1,.card h2,.card h3,.card h4,
+.admin-config-drawer h1,.admin-config-drawer h2,.admin-config-drawer h3,
+.legacy-api-card strong,
+.approval-generated-box strong,
+.approval-email-box strong,
+.email-draft-preview strong,
+.policy-document-box strong,
+.decision-callout strong,
+.approval-final-grid b,
+.approval-condition-grid div,
+.generated-activity-item strong,
+.operative-output-card strong{
+  color:var(--int-light-ink)!important;
+}
+
+.panel:where(:not(.int-panel)) p,
+.panel:where(:not(.int-panel)) span,
+.panel:where(:not(.int-panel)) small,
+.panel:where(:not(.int-panel)) label,
+.card p,.card span,.card small,.card label,
+.legacy-api-card p,
+.approval-generated-box p,
+.approval-email-box p,
+.email-draft-preview span,
+.decision-callout span,
+.approval-final-grid span,
+.generated-activity-item p,
+.operative-output-card p,
+.empty-activity-state{
+  color:var(--int-light-muted)!important;
+}
+
+/* Forms on white/light blocks */
+.panel:where(:not(.int-panel)) input,
+.panel:where(:not(.int-panel)) select,
+.panel:where(:not(.int-panel)) textarea,
+.legacy-api-card input,
+.legacy-api-card select,
+.legacy-api-card textarea,
+.admin-config-drawer input,
+.admin-config-drawer select,
+.admin-config-drawer textarea,
+.workflow-editor-table input,
+.workflow-editor-table select,
+.credit-policy-page input,
+.credit-policy-page select,
+.credit-policy-page textarea{
+  color:var(--int-light-ink)!important;
+  background:#FFFFFF!important;
+  border-color:var(--int-light-line)!important;
+  -webkit-text-fill-color:var(--int-light-ink)!important;
+}
+.panel:where(:not(.int-panel)) input::placeholder,
+.panel:where(:not(.int-panel)) textarea::placeholder,
+.legacy-api-card input::placeholder,
+.legacy-api-card textarea::placeholder{
+  color:#71819B!important;
+  opacity:1!important;
+}
+.panel:where(:not(.int-panel)) input:focus,
+.panel:where(:not(.int-panel)) select:focus,
+.panel:where(:not(.int-panel)) textarea:focus,
+.legacy-api-card input:focus,
+.legacy-api-card select:focus,
+.legacy-api-card textarea:focus{
+  border-color:#006BFF!important;
+  box-shadow:0 0 0 4px rgba(0,107,255,.13)!important;
+  outline:none!important;
+}
+
+/* KPI readability and no clipped labels */
+.kpi-row,
+.enterprise-kpi-grid,
+.policy-kpis,
+.cci-kpis-horizontal{
+  align-items:stretch!important;
+}
+.kpi-card,
+.enterprise-kpi-card,
+.int-kpi-card{
+  min-height:154px!important;
+  overflow:hidden!important;
+}
+.kpi-card span,
+.int-kpi-body span,
+.enterprise-kpi-card small{
+  display:block!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  line-height:1.25!important;
+  min-height:28px!important;
+  word-break:normal!important;
+}
+.kpi-card strong,
+.int-kpi-body strong,
+.enterprise-kpi-card strong{
+  display:block!important;
+  line-height:1.05!important;
+  overflow-wrap:anywhere!important;
+}
+.kpi-card small,
+.int-kpi-body small,
+.enterprise-kpi-card span{
+  white-space:normal!important;
+  line-height:1.32!important;
+}
+.credit-policy-page .policy-kpis .kpi-card,
+.cci-kpis-horizontal .kpi-card{
+  min-height:160px!important;
+}
+.credit-policy-page .policy-kpis .kpi-card strong,
+.cci-kpis-horizontal .kpi-card strong{
+  font-size:24px!important;
+}
+
+/* Enterprise tables: dark headers, blue text on white rows */
+.int-table-card,
+.table-wrap,
+.workflow-editor-table{
+  border:1px solid var(--int-light-line)!important;
+  border-radius:18px!important;
+  background:#FFFFFF!important;
+  color:var(--int-light-ink)!important;
+  overflow:hidden!important;
+}
+.int-table-card-header,
+.int-table-toolbar,
+.int-table-footer{
+  color:var(--int-light-ink)!important;
+  background:#F7FBFF!important;
+  border-color:var(--int-light-line)!important;
+}
+.int-table-card-header h3,
+.int-table-card-header strong{
+  color:var(--int-light-ink)!important;
+}
+.int-table-card-header p,
+.int-table-toolbar span,
+.int-table-footer span{
+  color:var(--int-light-muted)!important;
+}
+.int-search{
+  background:#FFFFFF!important;
+  border:1px solid var(--int-light-line)!important;
+  color:var(--int-light-ink)!important;
+}
+.int-search input{
+  color:var(--int-light-ink)!important;
+  background:transparent!important;
+  -webkit-text-fill-color:var(--int-light-ink)!important;
+}
+.int-table,
+.table-wrap table{
+  color:var(--int-light-ink)!important;
+  background:#FFFFFF!important;
+}
+.int-table thead,
+.table-wrap thead,
+.workflow-head{
+  background:linear-gradient(135deg,#06194D,#0B2B5B)!important;
+  color:#FFFFFF!important;
+}
+.int-table th,
+.table-wrap th,
+.workflow-head span{
+  color:#FFFFFF!important;
+  background:transparent!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+.int-table th button{
+  color:#FFFFFF!important;
+  background:transparent!important;
+}
+.int-table td,
+.table-wrap td,
+.workflow-row{
+  color:var(--int-light-ink)!important;
+  background:#FFFFFF!important;
+  border-color:#E2EAF6!important;
+}
+.int-table tbody tr:nth-child(even) td,
+.table-wrap tbody tr:nth-child(even) td{
+  background:#F8FBFF!important;
+}
+.int-table tbody tr:hover td,
+.table-wrap tbody tr:hover td{
+  background:var(--int-light-hover)!important;
+}
+.int-table td span,
+.int-table td small,
+.table-wrap td span,
+.table-wrap td small{
+  color:var(--int-light-muted)!important;
+}
+.int-table td b,
+.int-table td strong,
+.table-wrap td b,
+.table-wrap td strong{
+  color:var(--int-light-ink)!important;
+}
+
+/* Buttons and action rows: prevent duplicated-looking/clipped labels */
+button,
+.int-button,
+.primary-action,
+.secondary,
+.mini-action,
+.inline-actions button,
+.report-actions button,
+.approval-manager-actions button,
+.mini-action-row button,
+.legacy-approval-request button,
+.legacy-api-content>button,
+.policy-action-grid button,
+.drawer-action-row button,
+.panel-button-row button{
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  line-height:1.18!important;
+  text-align:center!important;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+}
+.inline-actions,
+.report-actions,
+.approval-manager-actions,
+.mini-action-row,
+.panel-button-row,
+.drawer-action-row{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+.inline-actions button,
+.report-actions button,
+.approval-manager-actions button{
+  flex:1 1 180px!important;
+  min-height:42px!important;
+}
+.mini-action-row button{
+  flex:1 1 70px!important;
+  min-height:34px!important;
+  font-size:12px!important;
+}
+
+/* New customer approval: light sections, readable grids and no overlaps */
+.new-customer-page .legacy-request-grid,
+.new-customer-page .legacy-api-grid,
+.new-customer-page .approval-final-grid,
+.new-customer-page .approval-condition-grid,
+.new-customer-page .api-purchase-grid{
+  min-width:0!important;
+}
+.new-customer-page .legacy-request-grid label,
+.new-customer-page .legacy-api-grid label{
+  min-width:0!important;
+  color:var(--int-light-ink)!important;
+  font-weight:900!important;
+}
+.new-customer-page .customer-suggest-field{
+  position:relative!important;
+  z-index:12!important;
+}
+.new-customer-page .approval-customer-suggestions{
+  z-index:80!important;
+  color:var(--int-light-ink)!important;
+  background:#FFFFFF!important;
+  border:1px solid var(--int-light-line)!important;
+  box-shadow:0 22px 48px rgba(3,17,31,.18)!important;
+}
+.new-customer-page .approval-customer-suggestions button{
+  color:var(--int-light-ink)!important;
+  background:#F7FBFF!important;
+  border:1px solid transparent!important;
+}
+.new-customer-page .approval-customer-suggestions button:hover{
+  background:#EAF4FF!important;
+  border-color:#B8D4FF!important;
+}
+.new-customer-page .legacy-decision-alert,
+.new-customer-page .legacy-approval-request,
+.new-customer-page .legacy-provider-result,
+.new-customer-page .document-request-hero,
+.new-customer-page .decision-callout,
+.new-customer-page .approval-final-grid>div,
+.new-customer-page .approval-condition-grid>div,
+.new-customer-page .approval-email-box,
+.new-customer-page .email-draft-preview,
+.new-customer-page .operative-output-card,
+.new-customer-page .api-purchase-box{
+  border-color:var(--int-light-line)!important;
+  background:#F8FBFF!important;
+  color:var(--int-light-ink)!important;
+}
+.new-customer-page .legacy-provider-kpis div,
+.new-customer-page .api-purchase-grid div{
+  background:#FFFFFF!important;
+  border:1px solid var(--int-light-line)!important;
+  color:var(--int-light-ink)!important;
+}
+.new-customer-page .legacy-provider-kpis small,
+.new-customer-page .api-purchase-grid small{
+  color:var(--int-light-muted)!important;
+}
+.new-customer-page .legacy-provider-kpis b,
+.new-customer-page .api-purchase-grid b{
+  color:var(--int-light-ink)!important;
+}
+.new-customer-page .approval-workflow-card{
+  min-width:0!important;
+  color:var(--int-light-ink)!important;
+  background:#FFFFFF!important;
+  border-color:var(--int-light-line)!important;
+  overflow:hidden!important;
+}
+.new-customer-page .approval-workflow-card.active{
+  background:linear-gradient(135deg,#EAF4FF,#FFFFFF)!important;
+  border-color:#006BFF!important;
+}
+.new-customer-page .approval-workflow-card strong,
+.new-customer-page .approval-workflow-card b{
+  color:var(--int-light-ink)!important;
+}
+.new-customer-page .approval-workflow-card em,
+.new-customer-page .approval-workflow-card p{
+  color:var(--int-light-muted)!important;
+}
+.new-customer-page .approval-verdict,
+.new-customer-page .approval-verdict span,
+.new-customer-page .approval-verdict strong{
+  color:#FFFFFF!important;
+}
+.new-customer-page .approval-verdict.orange,
+.new-customer-page .approval-verdict.orange span,
+.new-customer-page .approval-verdict.orange strong{
+  color:#06194D!important;
+}
+.new-customer-page .email-draft-preview pre{
+  color:var(--int-light-ink)!important;
+  background:#FFFFFF!important;
+  border:1px solid var(--int-light-line)!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+}
+.new-customer-page .compact-email-box{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  gap:12px!important;
+  align-items:center!important;
+}
+.new-customer-page .compact-email-box button{
+  min-width:120px!important;
+}
+@media(max-width:820px){
+  .new-customer-page .compact-email-box{grid-template-columns:1fr!important;}
+  .new-customer-page .compact-email-box button{width:100%!important;}
+}
+
+/* Administration / audit / workflow readability */
+.admin-page .admin-permission-grid div,
+.admin-page .api-key-box,
+.admin-page .decision-callout,
+.admin-page .workflow-step-card,
+.admin-page .workflow-row{
+  color:var(--int-light-ink)!important;
+  background:#F8FBFF!important;
+  border-color:var(--int-light-line)!important;
+}
+.admin-page .admin-permission-grid b,
+.admin-page .api-key-box strong,
+.admin-page .workflow-step-card strong,
+.admin-page .workflow-row input,
+.admin-page .workflow-row select{
+  color:var(--int-light-ink)!important;
+}
+.admin-page .admin-permission-grid span,
+.admin-page .admin-permission-grid em,
+.admin-page .workflow-step-card small,
+.admin-page .workflow-step-card em{
+  color:var(--int-light-muted)!important;
+}
+.admin-page .workflow-actions-cell{
+  min-width:0!important;
+  display:flex!important;
+  gap:8px!important;
+}
+.admin-page .workflow-actions-cell input{
+  min-width:0!important;
+  flex:1 1 auto!important;
+}
+.admin-page .workflow-actions-cell button{
+  flex:0 0 34px!important;
+  width:34px!important;
+  height:34px!important;
+  border-radius:10px!important;
+  background:#FFF1EF!important;
+  color:#C62018!important;
+  border:1px solid #FFD1CC!important;
+}
+
+/* Badge contrast on light backgrounds */
+.badge,
+.status-badge,
+[class*="badge"]{
+  font-weight:950!important;
+}
+
+/* Keep dark enterprise panels dark */
+.int-panel,
+.int-panel *,
+.enterprise-topbar-v11323,
+.enterprise-topbar-v11323 *,
+.sidebar,
+.sidebar *,
+.command-center-modal,
+.command-center-modal *,
+.notification-panel,
+.notification-panel *,
+.widget-catalog-drawer,
+.widget-catalog-drawer *,
+.widget-catalog-modal,
+.widget-catalog-modal *{
+  -webkit-text-fill-color:unset;
+}

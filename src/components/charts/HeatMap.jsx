@@ -1,0 +1,1 @@
+export default function HeatMap(){const cells=['Basso','Basso','Medio','Alto','Basso','Medio','Medio','Alto','Medio','Medio','Alto','Molto alto','Medio','Alto','Molto alto','Molto alto'];return <div className="heatmap">{cells.map((c,i)=><div key={i} className={`heat h${Math.min(6,Math.floor(i/2))}`}><small>{c}</small>{[3,6,11,14].includes(i)&&<b>●</b>}</div>)}</div>}

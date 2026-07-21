@@ -1,0 +1,274 @@
+/* ========================================================================
+   Inteliora® Decision Cockpit Enterprise 2.0
+   Enterprise UX Sprint 1 — Layout Foundation
+   File: src/styles/enterprise-layout.css
+   ======================================================================== */
+
+:root {
+  --int-bg: #03111f;
+  --int-panel: #071a2e;
+  --int-panel-2: #09233d;
+  --int-blue: #006bff;
+  --int-cyan: #00a3ff;
+  --int-gold: #c9a45c;
+  --int-green: #35d06f;
+  --int-red: #ff3b30;
+  --int-orange: #ff8a00;
+  --int-purple: #9b5cff;
+  --int-text: #ffffff;
+  --int-muted: #aebbd0;
+  --int-border: rgba(255, 255, 255, 0.10);
+  --int-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  --int-radius-xl: 24px;
+  --int-radius-lg: 18px;
+  --int-radius-md: 14px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--int-bg);
+}
+
+body {
+  margin: 0;
+  color: var(--int-text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.app-shell,
+.shell,
+.enterprise-shell,
+.inteliora-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(0, 107, 255, 0.18), transparent 34%),
+    radial-gradient(circle at 86% 10%, rgba(155, 92, 255, 0.14), transparent 32%),
+    linear-gradient(180deg, #03111f 0%, #04182a 52%, #03111f 100%);
+  color: var(--int-text);
+}
+
+.main-content,
+.shell-main,
+.enterprise-main,
+.inteliora-main {
+  min-width: 0;
+  width: 100%;
+}
+
+.page,
+.enterprise-page,
+.enterprise-page-shell,
+.executive-portfolio-page,
+.customer-intelligence-page,
+.customer-intelligence-v55,
+.customer-intelligence-enterprise-v4,
+.risk-intelligence-page,
+.scorecard-page,
+.digital-twin-page,
+.ai-advisor-page,
+.esg-cockpit-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 24px clamp(18px, 2.2vw, 38px) 54px;
+  color: var(--int-text);
+}
+
+.page > h1,
+.enterprise-page > h1,
+.executive-portfolio-page > h1,
+.risk-intelligence-page > h1,
+.scorecard-page > h1,
+.digital-twin-page > h1,
+.ai-advisor-page > h1,
+.esg-cockpit-page > h1 {
+  margin: 0 0 10px;
+  color: var(--int-text);
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 950;
+}
+
+.page > p,
+.enterprise-page > p {
+  max-width: 980px;
+  margin: 0 0 22px;
+  color: var(--int-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kpi-row {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+
+.kpi-row.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kpi-row.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.kpi-row.six {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.tabs button {
+  min-height: 40px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--int-border);
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--int-muted);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.tabs button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 163, 255, 0.42);
+  background: rgba(0, 107, 255, 0.16);
+  color: #ffffff;
+}
+
+.tabs button.active {
+  border-color: rgba(0, 163, 255, 0.55);
+  background: linear-gradient(135deg, rgba(0, 107, 255, 0.95), rgba(0, 163, 255, 0.88));
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 107, 255, 0.22);
+}
+
+.panel,
+.card,
+.enterprise-card,
+.enterprise-surface,
+.customer-widget,
+.enterprise-data-table {
+  min-width: 0;
+}
+
+.ai-box,
+.customer-ai-box {
+  border: 1px solid rgba(155, 92, 255, 0.24);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(155, 92, 255, 0.18), transparent 34%),
+    rgba(0, 107, 255, 0.08);
+  color: #dce9ff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 163, 255, 0.32);
+  border-radius: 999px;
+  border: 2px solid rgba(3, 17, 31, 0.9);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 163, 255, 0.52);
+}
+
+@media (max-width: 1280px) {
+  .kpi-row.six,
+  .kpi-row.five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .page,
+  .enterprise-page,
+  .enterprise-page-shell,
+  .executive-portfolio-page,
+  .customer-intelligence-page,
+  .customer-intelligence-v55,
+  .customer-intelligence-enterprise-v4,
+  .risk-intelligence-page,
+  .scorecard-page,
+  .digital-twin-page,
+  .ai-advisor-page,
+  .esg-cockpit-page {
+    padding: 18px 14px 42px;
+  }
+
+  .grid.two,
+  .grid.three,
+  .grid.four,
+  .kpi-row.four,
+  .kpi-row.five,
+  .kpi-row.six {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .tabs button {
+    white-space: nowrap;
+  }
+}

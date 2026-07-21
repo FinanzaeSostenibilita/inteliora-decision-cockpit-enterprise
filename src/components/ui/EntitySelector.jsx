@@ -1,0 +1,1 @@
+export default function EntitySelector({companies,selectedId,setSelectedId}){return <select className="entity-selector" value={selectedId} onChange={e=>setSelectedId(e.target.value)}>{companies.map(c=><option key={c.id} value={c.id}>{c.name} · {c.region} · Score {c.score}/100</option>)}</select>}

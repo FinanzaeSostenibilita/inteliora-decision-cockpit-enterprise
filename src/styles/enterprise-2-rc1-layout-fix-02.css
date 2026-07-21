@@ -1,0 +1,407 @@
+/* Inteliora® Enterprise 2.0 RC1 — Layout Fix 02
+   Fix viewport popup, centered page content, premium KPI/widget layout and readable tables. */
+
+:root{
+  --fix-bg:#f4f8fd;
+  --fix-panel:#ffffff;
+  --fix-text:#06194d;
+  --fix-muted:#64748b;
+  --fix-line:#dbe8f8;
+  --fix-blue:#0078ff;
+  --fix-cyan:#00a9ef;
+  --fix-shadow:0 22px 60px rgba(16,42,86,.08);
+}
+
+/* Global content alignment: every operational page gets a centered enterprise canvas */
+.shell > main:not(.clean-admin-main){
+  width:calc(100vw - 260px)!important;
+  min-width:0!important;
+  margin-left:260px!important;
+  background:linear-gradient(180deg,#f7fbff 0%,#edf4fb 100%)!important;
+  overflow-x:hidden!important;
+}
+.shell > main:not(.clean-admin-main) > .page,
+.shell > main:not(.clean-admin-main) > section.page,
+.shell > main:not(.clean-admin-main) > .cci-page-v51,
+.shell > main:not(.clean-admin-main) > .marketplace-rc1-page{
+  width:min(100%,1480px)!important;
+  max-width:1480px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:28px!important;
+  padding-right:28px!important;
+  box-sizing:border-box!important;
+}
+.shell > main:not(.clean-admin-main) > .page > h1,
+.shell > main:not(.clean-admin-main) > .page > p,
+.cci-page-v51 > h1,
+.cci-page-v51 > p{
+  max-width:1180px!important;
+}
+@media(max-width:900px){
+  .shell > main:not(.clean-admin-main){width:calc(100vw - 82px)!important;margin-left:82px!important;}
+  .shell > main:not(.clean-admin-main) > .page,
+  .shell > main:not(.clean-admin-main) > section.page,
+  .shell > main:not(.clean-admin-main) > .cci-page-v51,
+  .shell > main:not(.clean-admin-main) > .marketplace-rc1-page{padding-left:18px!important;padding-right:18px!important;}
+}
+
+/* Add Widget modal: always inside the viewport, centered, no overflow outside browser page */
+.widget-modal-backdrop{
+  position:fixed!important;
+  inset:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:24px!important;
+  z-index:5000!important;
+  overflow:hidden!important;
+  background:rgba(7,26,46,.34)!important;
+  backdrop-filter:blur(5px)!important;
+}
+.widget-modal.widget-modal-side{
+  position:relative!important;
+  inset:auto!important;
+  width:min(1120px,calc(100vw - 72px))!important;
+  height:min(760px,calc(100dvh - 64px))!important;
+  max-width:1120px!important;
+  max-height:calc(100dvh - 64px)!important;
+  margin:0 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  border-radius:0!important;
+  background:#fff!important;
+  border:1px solid #d6e6f5!important;
+  box-shadow:0 34px 90px rgba(7,26,46,.30)!important;
+  transform:none!important;
+}
+.widget-modal.widget-modal-side .widget-modal-close{
+  position:absolute!important;
+  top:18px!important;
+  right:22px!important;
+  width:38px!important;
+  height:38px!important;
+  z-index:10!important;
+  color:#009ee3!important;
+  background:transparent!important;
+  border:0!important;
+}
+.add-widget-header{
+  flex:0 0 auto!important;
+  min-height:86px!important;
+  padding:22px 76px 20px 28px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  background:#fff!important;
+  border-bottom:3px solid var(--fix-cyan)!important;
+}
+.add-widget-header h3,
+.add-widget-header h2{
+  color:#00527d!important;
+  font-size:30px!important;
+  line-height:1.1!important;
+  font-weight:500!important;
+  margin:0!important;
+  text-align:center!important;
+}
+.add-widget-search-row,
+.add-widget-filters,
+.add-widget-bulk-actions{
+  flex:0 0 auto!important;
+}
+.add-widget-search-row{
+  min-height:58px!important;
+  grid-template-columns:minmax(280px,390px) 58px 1fr!important;
+}
+.add-widget-search-row input{height:58px!important;font-size:16px!important;}
+.add-widget-search-row > button{height:58px!important;width:58px!important;}
+.add-widget-list{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding:24px 36px 20px!important;
+  scrollbar-gutter:stable!important;
+}
+.add-widget-list article{
+  grid-template-columns:164px minmax(0,1fr) 154px!important;
+  min-height:174px!important;
+  gap:32px!important;
+  padding:18px 0!important;
+}
+.add-widget-list .widget-thumb{width:164px!important;height:164px!important;}
+.add-widget-list h4{font-size:24px!important;line-height:1.18!important;margin:0 0 10px!important;color:#009ee3!important;}
+.add-widget-list p{font-size:16px!important;line-height:1.45!important;color:#6b7c92!important;}
+.add-widget-list .widget-status{font-size:18px!important;justify-self:end!important;}
+.add-widget-actions{
+  flex:0 0 auto!important;
+  position:relative!important;
+  bottom:auto!important;
+  padding:14px 28px!important;
+  background:#fff!important;
+}
+@media(max-width:760px){
+  .widget-modal-backdrop{padding:10px!important;align-items:center!important;}
+  .widget-modal.widget-modal-side{width:calc(100vw - 20px)!important;height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;}
+  .add-widget-header{min-height:72px!important;padding:18px 60px 16px 18px!important;}
+  .add-widget-header h3,.add-widget-header h2{font-size:24px!important;}
+  .add-widget-search-row{grid-template-columns:1fr 54px!important;}
+  .add-widget-search-row strong{display:none!important;}
+  .add-widget-list{padding:16px!important;}
+  .add-widget-list article{grid-template-columns:88px minmax(0,1fr)!important;gap:16px!important;min-height:120px!important;}
+  .add-widget-list .widget-thumb{width:88px!important;height:88px!important;}
+  .add-widget-list .widget-status{grid-column:2!important;justify-self:start!important;font-size:15px!important;padding-left:0!important;}
+}
+
+/* Premium KPI cards: compact, filled, no oversized empty white blocks */
+.kpi-card,
+.int-kpi-card,
+.enterprise-kpi-card{
+  position:relative!important;
+  min-height:170px!important;
+  max-height:none!important;
+  border-radius:24px!important;
+  padding:18px 20px!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f7fbff 100%)!important;
+  border:1px solid var(--fix-line)!important;
+  box-shadow:var(--fix-shadow)!important;
+  color:var(--fix-text)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  gap:12px!important;
+  overflow:hidden!important;
+}
+.kpi-card::before,
+.int-kpi-card::before,
+.enterprise-kpi-card::before{
+  content:""!important;
+  position:absolute!important;
+  left:22px!important;
+  right:22px!important;
+  top:24px!important;
+  height:52px!important;
+  border-radius:15px!important;
+  background:linear-gradient(135deg,#0f6fff 0%,#009dff 100%)!important;
+  opacity:.96!important;
+  pointer-events:none!important;
+}
+.kpi-card::after,
+.int-kpi-card::after,
+.enterprise-kpi-card::after{
+  content:""!important;
+  position:absolute!important;
+  right:-24px!important;
+  bottom:-24px!important;
+  width:150px!important;
+  height:150px!important;
+  background:radial-gradient(circle,rgba(0,107,255,.10),transparent 68%)!important;
+  pointer-events:none!important;
+}
+.int-kpi-top,
+.kpi-card-top{
+  position:absolute!important;
+  z-index:2!important;
+  left:28px!important;
+  right:28px!important;
+  top:29px!important;
+  height:42px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+}
+.kpi-icon,
+.int-kpi-icon,
+.enterprise-kpi-icon{
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,.12)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:none!important;
+}
+.int-kpi-trend,
+.enterprise-kpi-trend{
+  max-width:130px!important;
+  padding:4px 8px!important;
+  background:rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  color:#fff!important;
+  font-size:10px!important;
+  line-height:1.15!important;
+}
+.kpi-body,
+.int-kpi-body{
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  margin-top:78px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:7px!important;
+}
+.kpi-card span,
+.int-kpi-body span,
+.enterprise-kpi-card small,
+.kpi-label{
+  color:#274264!important;
+  font-size:12px!important;
+  line-height:1.18!important;
+  font-weight:950!important;
+  letter-spacing:.045em!important;
+  text-transform:uppercase!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+}
+.kpi-card strong,
+.int-kpi-body strong,
+.enterprise-kpi-card strong,
+.kpi-value{
+  color:#06194d!important;
+  font-size:clamp(30px,2.2vw,42px)!important;
+  line-height:1!important;
+  font-weight:950!important;
+  letter-spacing:-.055em!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+.kpi-card svg,
+.int-kpi-body svg{
+  width:100%!important;
+  max-height:38px!important;
+  margin-top:2px!important;
+}
+.kpi-row,
+.kpi-row.six,
+.kpi-row.seven,
+.enterprise-kpi-grid,
+.policy-kpis{
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;
+  gap:18px!important;
+}
+.cci-kpis-horizontal{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr))!important;
+  overflow:visible!important;
+  gap:18px!important;
+}
+.cci-kpis-horizontal .kpi-card{
+  min-width:0!important;
+  max-width:none!important;
+  flex:auto!important;
+}
+
+/* Panels and inner widgets: clear enterprise white surfaces */
+.panel,
+.int-panel,
+.decision-role-dashboard,
+.data-fusion-panel,
+.payment-aging-panel,
+.rules-panel,
+.workflow-panel,
+.action-center-panel{
+  background:#ffffff!important;
+  color:var(--fix-text)!important;
+  border:1px solid var(--fix-line)!important;
+  box-shadow:var(--fix-shadow)!important;
+}
+.panel h2,.panel h3,.panel h4,
+.int-panel h2,.int-panel h3,.int-panel h4,
+.panel strong,.int-panel strong{
+  color:var(--fix-text)!important;
+}
+.panel p,.panel span,.panel small,.panel em,
+.int-panel p,.int-panel span,.int-panel small,.int-panel em{
+  color:#5d6f8b!important;
+}
+
+/* Tables: never stack letters vertically; use horizontal scroll inside the card */
+.int-table-card,
+.table-wrap,
+.data-table{
+  background:#ffffff!important;
+  color:var(--fix-text)!important;
+  border:1px solid var(--fix-line)!important;
+  box-shadow:var(--fix-shadow)!important;
+  overflow:hidden!important;
+}
+.int-table-card-header,
+.int-table-toolbar,
+.int-table-footer{
+  background:#ffffff!important;
+  border-color:var(--fix-line)!important;
+  color:var(--fix-text)!important;
+}
+.int-search{
+  background:#ffffff!important;
+  border:1px solid #cfe0f2!important;
+  color:#64748b!important;
+}
+.int-search input{color:var(--fix-text)!important;}
+.int-table-wrap{
+  width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+}
+.int-table{
+  min-width:860px!important;
+  table-layout:auto!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+.int-table th{
+  background:#08245a!important;
+  color:#ffffff!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  writing-mode:horizontal-tb!important;
+  vertical-align:middle!important;
+}
+.int-table th button{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  writing-mode:horizontal-tb!important;
+  min-width:max-content!important;
+}
+.int-table td{
+  color:#102a56!important;
+  background:#ffffff!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+  vertical-align:middle!important;
+  min-width:110px!important;
+}
+.int-table tbody tr:nth-child(even) td{background:#f7fbff!important;}
+.int-table tr:hover td{background:#eef6ff!important;}
+
+/* Floating quick action button must not cover content too aggressively */
+.quick-actions,
+.quick-action-fab,
+.floating-actions{
+  right:24px!important;
+  bottom:24px!important;
+  z-index:1200!important;
+}
+
+/* Keep dashboard toolbars centered with the content, not stretched oddly */
+.enterprise-dashboard-toolbar{
+  justify-content:center!important;
+  padding-left:28px!important;
+  padding-right:28px!important;
+}
+.enterprise-dashboard-toolbar > *{
+  max-width:1480px!important;
+}

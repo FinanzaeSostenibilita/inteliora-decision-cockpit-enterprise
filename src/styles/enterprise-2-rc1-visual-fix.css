@@ -1,0 +1,370 @@
+/* Inteliora® Enterprise 2.0 RC1 — Visual Fix 01
+   Fix leggibilità widget/KPI: elimina testi scuri su card scure, label verticali e clipping. */
+
+:root{
+  --rc1-text:#07194A;
+  --rc1-muted:#52647F;
+  --rc1-line:#DDE7F5;
+  --rc1-blue:#006BFF;
+  --rc1-navy:#071A33;
+  --rc1-surface:#FFFFFF;
+  --rc1-soft:#F6FAFF;
+  --rc1-shadow:0 18px 46px rgba(16,42,86,.08);
+}
+
+.shell > main,
+.page,
+.marketplace-rc1-page{
+  background:linear-gradient(180deg,#F7FAFE 0%,#EFF5FC 100%)!important;
+  color:var(--rc1-text)!important;
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page h4,
+.page > p,
+.v2-page-header h1,
+.v2-page-header p{
+  color:var(--rc1-text)!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+
+.page > p,
+.section-description,
+.v2-page-header p{
+  color:#72839D!important;
+}
+
+/* KPI: layout verticale corretto, no testi lettera-per-lettera */
+.kpi-card,
+.int-kpi-card,
+.enterprise-kpi-card{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  min-height:136px!important;
+  height:auto!important;
+  padding:18px!important;
+  border-radius:22px!important;
+  border:1px solid var(--rc1-line)!important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F7FBFF 100%)!important;
+  color:var(--rc1-text)!important;
+  box-shadow:var(--rc1-shadow)!important;
+  overflow:hidden!important;
+  text-align:left!important;
+  opacity:1!important;
+}
+
+.int-kpi-card:after,
+.enterprise-kpi-card:after,
+.kpi-card:after{
+  opacity:.18!important;
+}
+
+.int-kpi-top,
+.kpi-card-top{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+
+.kpi-body,
+.int-kpi-body,
+.enterprise-kpi-card{
+  min-width:0!important;
+}
+
+.kpi-body,
+.int-kpi-body{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  width:100%!important;
+}
+
+.kpi-card span,
+.int-kpi-body span,
+.enterprise-kpi-card small,
+.kpi-label{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:0!important;
+  color:#284269!important;
+  font-size:11px!important;
+  line-height:1.25!important;
+  font-weight:950!important;
+  letter-spacing:.055em!important;
+  text-transform:uppercase!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  opacity:1!important;
+}
+
+.kpi-card strong,
+.int-kpi-body strong,
+.enterprise-kpi-card strong,
+.kpi-value{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  color:var(--rc1-text)!important;
+  font-size:clamp(24px,2vw,32px)!important;
+  line-height:1.05!important;
+  font-weight:950!important;
+  letter-spacing:-.045em!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  opacity:1!important;
+}
+
+.kpi-card small,
+.int-kpi-body small,
+.enterprise-kpi-card span,
+.kpi-card p,
+.int-kpi-body p{
+  color:var(--rc1-muted)!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+  opacity:1!important;
+}
+
+.kpi-icon,
+.int-kpi-icon,
+.enterprise-kpi-icon{
+  flex:0 0 auto!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  border-radius:15px!important;
+  display:grid!important;
+  place-items:center!important;
+  background:linear-gradient(135deg,#0F6FFF,#009BFF)!important;
+  border:1px solid rgba(0,107,255,.18)!important;
+  color:#FFFFFF!important;
+  box-shadow:0 12px 24px rgba(0,107,255,.16)!important;
+}
+
+.int-kpi-trend,
+.enterprise-kpi-trend{
+  flex:0 1 auto!important;
+  max-width:56%!important;
+  color:#47627F!important;
+  background:#F0F6FF!important;
+  border:1px solid #D7E6FA!important;
+  border-radius:999px!important;
+  padding:5px 8px!important;
+  font-size:10.5px!important;
+  line-height:1.2!important;
+  font-style:normal!important;
+  font-weight:900!important;
+  white-space:normal!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+  opacity:1!important;
+}
+
+.int-kpi-trend.up{color:#047857!important;background:#ECFDF5!important;border-color:#B8F0D1!important;}
+.int-kpi-trend.down{color:#B42318!important;background:#FFF1F0!important;border-color:#FFD0CC!important;}
+
+/* Griglie KPI: larghezza minima sufficiente per evitare label verticali */
+.kpi-row,
+.kpi-row.six,
+.kpi-row.seven,
+.enterprise-kpi-grid,
+.policy-kpis{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important;
+  gap:16px!important;
+  align-items:stretch!important;
+  overflow:visible!important;
+}
+
+.cci-kpis-horizontal{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:16px!important;
+  overflow-x:auto!important;
+  padding-bottom:12px!important;
+}
+.cci-kpis-horizontal .kpi-card{
+  flex:0 0 260px!important;
+  min-width:260px!important;
+}
+
+/* Widget / pannelli: superfici chiare e testo leggibile */
+.panel,
+.int-panel,
+.chart-panel,
+.action-center,
+.workflow-panel,
+.insight-panel,
+.alert-card,
+.customer-credit-file,
+.data-fusion-panel,
+.decision-role-dashboard,
+.payment-aging-panel,
+.board-report-list,
+.portfolio-command-strip,
+.wow-command-card,
+.admin-card,
+.configuration-card,
+.report-card,
+.dashboard-synthetic-widget,
+.global-draggable-widget{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FBFF 100%)!important;
+  color:var(--rc1-text)!important;
+  border:1px solid var(--rc1-line)!important;
+  border-radius:24px!important;
+  box-shadow:var(--rc1-shadow)!important;
+  opacity:1!important;
+}
+
+.panel:before,
+.int-panel:before{
+  opacity:.08!important;
+}
+
+.panel h1,.panel h2,.panel h3,.panel h4,
+.int-panel h1,.int-panel h2,.int-panel h3,.int-panel h4,
+.action-center h1,.action-center h2,.action-center h3,
+.workflow-panel h1,.workflow-panel h2,.workflow-panel h3,
+.insight-panel h1,.insight-panel h2,.insight-panel h3,
+.global-draggable-widget h1,.global-draggable-widget h2,.global-draggable-widget h3,
+.panel strong,.panel b,.int-panel strong,.int-panel b,
+.action-center strong,.workflow-panel strong,.insight-panel strong{
+  color:var(--rc1-text)!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+}
+
+.panel p,.panel span,.panel small,.panel em,.panel label,
+.int-panel p,.int-panel span,.int-panel small,.int-panel em,.int-panel label,
+.action-center p,.action-center span,.action-center small,.action-center em,
+.workflow-panel p,.workflow-panel span,.workflow-panel small,.workflow-panel em,
+.insight-panel p,.insight-panel span,.insight-panel small,.insight-panel em,
+.global-draggable-widget p,.global-draggable-widget span,.global-draggable-widget small,.global-draggable-widget em{
+  color:var(--rc1-muted)!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+}
+
+/* Header widget drag/drop resta visibile ma non invade il contenuto */
+.dashboard-widget-control{
+  border-radius:24px!important;
+}
+.dashboard-widget-control:before{
+  color:#6E7F9B!important;
+  background:rgba(255,255,255,.78)!important;
+  border:1px solid #DDE7F5!important;
+  border-radius:999px!important;
+  padding:4px 9px!important;
+  top:10px!important;
+  left:12px!important;
+  font-size:11px!important;
+}
+.dashboard-widget-control > *{
+  max-width:100%!important;
+}
+
+/* Tabelle: intestazioni leggibili e celle non compresse */
+.table-wrap,
+.data-table,
+table{
+  background:#FFFFFF!important;
+  color:var(--rc1-text)!important;
+  border-color:var(--rc1-line)!important;
+}
+th{
+  background:#0B2D5C!important;
+  color:#FFFFFF!important;
+  white-space:normal!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+  line-height:1.2!important;
+}
+td{
+  background:#FFFFFF!important;
+  color:var(--rc1-text)!important;
+  white-space:normal!important;
+  writing-mode:horizontal-tb!important;
+  transform:none!important;
+}
+
+/* Mantieni sidebar e toolbar scure */
+.modular-sidebar,
+.sidebar,
+.dashboard-engine-toolbar,
+.dashboard-engine-toolbar *,
+.sidebar *,
+.modular-sidebar *{
+  writing-mode:horizontal-tb!important;
+  transform:none;
+}
+
+/* Sidebar: evita tagli laterali su schermi larghi */
+.shell main{
+  min-width:0!important;
+}
+.modular-sidebar{
+  flex:0 0 286px!important;
+}
+
+/* Pulsante floating: meno invasivo */
+.ai-copilot-dock,
+.quick-action-fab{
+  z-index:900!important;
+}
+
+@media(max-width:1280px){
+  .kpi-row,
+  .kpi-row.six,
+  .kpi-row.seven,
+  .enterprise-kpi-grid,
+  .policy-kpis{
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;
+  }
+}
+
+@media(max-width:860px){
+  .kpi-row,
+  .kpi-row.six,
+  .kpi-row.seven,
+  .enterprise-kpi-grid,
+  .policy-kpis{
+    grid-template-columns:1fr!important;
+  }
+  .kpi-card,
+  .int-kpi-card,
+  .enterprise-kpi-card{
+    min-height:120px!important;
+  }
+}

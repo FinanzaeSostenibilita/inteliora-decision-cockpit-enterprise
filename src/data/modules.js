@@ -1,0 +1,76 @@
+export const moduleGroups = [
+  {
+    id: 'core',
+    label: 'Enterprise Command',
+    icon: '▸',
+    description: 'Home, dashboard direzionale, marketplace, alert e reportistica.',
+    enabled: true,
+    items: [
+      { id: 'home', label: 'Home guidata', icon: '⌂', page: 'home', enabled: true },
+      { id: 'executive', label: 'Executive Dashboard', icon: '▦', page: 'executive', enabled: true },
+      { id: 'marketplace', label: 'Widget Marketplace', icon: '▣', page: 'marketplace', enabled: true },
+      { id: 'alerts', label: 'Alert & Monitoring', icon: '◇', page: 'alerts', enabled: true },
+      { id: 'reports', label: 'Export & Report', icon: '▤', page: 'reports', enabled: true },
+    ],
+  },
+  {
+    id: 'customer',
+    label: 'Customer & Credit',
+    icon: '▸',
+    description: 'Credito clienti, portafoglio, fidi, aging, collection e onboarding.',
+    enabled: true,
+    items: [
+      { id: 'portfolio', label: 'Portfolio Executive', icon: '▥', page: 'portfolio', enabled: true },
+      { id: 'customer', label: 'Customer Intelligence', icon: '◌', page: 'customer', enabled: true },
+      { id: 'customercredit', label: 'Customer Credit', icon: '€', page: 'customercredit', enabled: true },
+      { id: 'collection', label: 'Collection Intelligence', icon: '⏱', page: 'collection', enabled: true },
+      { id: 'newcustomer', label: 'New Customer Approval', icon: '▧', page: 'newcustomer', enabled: true },
+      { id: 'credit-policy', label: 'Credit Policy', icon: '▤', page: 'creditpolicy', enabled: true },
+    ],
+  },
+  {
+    id: 'intelligence',
+    label: 'Intelligence Modules',
+    icon: '▸',
+    description: 'Digital twin, scorecard, rischio, fornitori, ESG, geografia e finanza.',
+    enabled: true,
+    items: [
+      { id: 'search', label: 'Company Search', icon: '⌕', page: 'search', enabled: true },
+      { id: 'digital', label: 'Company Digital Twin', icon: '◎', page: 'digital', enabled: true },
+      { id: 'scorecard', label: 'Scorecard 360', icon: '◆', page: 'scorecard', enabled: true },
+      { id: 'risk', label: 'Risk Intelligence', icon: '⚠', page: 'risk', enabled: true },
+      { id: 'supplier', label: 'Supplier Intelligence', icon: '⇄', page: 'supplier', enabled: true },
+      { id: 'esg', label: 'ESG Cockpit', icon: '♻', page: 'esg', enabled: true },
+      { id: 'geo', label: 'Geo Intelligence', icon: '⌖', page: 'geo', enabled: true },
+      { id: 'financial', label: 'Financial Cockpit', icon: '∑', page: 'financial', enabled: true },
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI & Automation',
+    icon: '▸',
+    description: 'AI advisor e moduli di automazione predisposti per la release enterprise finale.',
+    enabled: true,
+    items: [
+      { id: 'advisor', label: 'AI Credit Advisor', icon: '✦', page: 'advisor', enabled: true },
+      { id: 'treasury', label: 'Treasury Intelligence', icon: '₿', page: 'treasury', enabled: true },
+      { id: 'cashflow', label: 'Cash Flow Forecast', icon: '↗', page: 'cashflow', enabled: true },
+      { id: 'banking', label: 'Banking Workspace', icon: '▨', page: 'banking', enabled: true },
+      { id: 'strategy', label: 'Strategy Room', icon: '⬢', page: 'strategy', enabled: true },
+      { id: 'board', label: 'Board Pack', icon: '▣', page: 'board', enabled: true },
+    ],
+  },
+  {
+    id: 'admin',
+    label: 'Administration',
+    icon: '▸',
+    description: 'Console tenant, utenti, ruoli, provider dati, audit log, workflow e policy credito.',
+    enabled: true,
+    items: [
+      { id: 'administration', label: 'Utenti e ruoli', icon: '⚙', page: 'administration', enabled: true },
+      { id: 'platform-config', label: 'Configurazione Piattaforma', icon: '◈', page: 'platformconfig', enabled: true },
+    ],
+  },
+];
+
+export const enabledPages = new Set(moduleGroups.flatMap(group => group.items.filter(item => item.enabled).map(item => item.page)));

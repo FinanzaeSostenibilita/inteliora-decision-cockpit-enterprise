@@ -1,0 +1,289 @@
+/* ========================================================================
+   Inteliora® Decision Cockpit Enterprise 2.0
+   Enterprise UX Sprint 2 — Sidebar
+   File: src/styles/enterprise-sidebar.css
+   ======================================================================== */
+
+.sidebar.modular-sidebar {
+  width: 286px;
+  min-width: 286px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 14px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 107, 255, 0.20), transparent 34%),
+    linear-gradient(180deg, #071a2e 0%, #03111f 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 18px 0 54px rgba(0, 0, 0, 0.24);
+  color: #ffffff;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.sidebar.modular-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #006bff, #00a3ff, #9b5cff);
+  pointer-events: none;
+}
+
+.sidebar-brand.enterprise-brand {
+  display: grid;
+  gap: 6px;
+  padding: 14px 12px 16px;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.075), rgba(0,107,255,0.08));
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.sidebar-logo-enterprise {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.enterprise-brand-title {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+}
+
+.enterprise-brand-subtitle {
+  color: #aebbd0;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.menu-title {
+  padding: 0 6px;
+  color: #8fa4c2;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 0.16em;
+}
+
+.module-nav {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.module-group {
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.035);
+  overflow: hidden;
+}
+
+.module-group.active-group {
+  border-color: rgba(0,163,255,0.34);
+  background: rgba(0,107,255,0.10);
+}
+
+.module-group-toggle {
+  width: 100%;
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #dce9ff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.module-group-toggle b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.module-group-toggle em {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.075);
+  color: #a8d7ff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 950;
+}
+
+.module-caret {
+  color: #00a3ff;
+  font-size: 10px;
+  transition: transform 160ms ease;
+}
+
+.module-caret.open {
+  transform: rotate(90deg);
+}
+
+.module-items {
+  display: grid;
+  gap: 5px;
+  padding: 0 8px 10px;
+}
+
+.module-items button {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #aebbd0;
+  font-size: 12px;
+  font-weight: 850;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.module-items button span {
+  width: 22px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.module-items button:hover {
+  transform: translateX(2px);
+  border-color: rgba(0,163,255,0.26);
+  background: rgba(0,107,255,0.12);
+  color: #ffffff;
+}
+
+.module-items button.active {
+  border-color: rgba(0,163,255,0.52);
+  background: linear-gradient(135deg, rgba(0,107,255,0.92), rgba(0,163,255,0.74));
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0,107,255,0.22);
+}
+
+.module-items button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.selected-card.compact-selected-card {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(244,176,0,0.18);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244,176,0,0.14), transparent 34%),
+    rgba(255,255,255,0.045);
+}
+
+.selected-card.compact-selected-card small {
+  color: #f4b000;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+}
+
+.selected-card.compact-selected-card b {
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.18;
+}
+
+.selected-card.compact-selected-card span {
+  color: #aebbd0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.selected-card.compact-selected-card button {
+  margin-top: 6px;
+  min-height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,163,255,0.34);
+  background: rgba(0,107,255,0.16);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.selected-card.compact-selected-card button:hover {
+  background: linear-gradient(135deg, #006bff, #00a3ff);
+}
+
+.sidebar.modular-sidebar footer {
+  padding: 10px 6px 0;
+  color: #6f83a2;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 980px) {
+  .sidebar.modular-sidebar {
+    width: 82px;
+    min-width: 82px;
+    padding: 14px 8px;
+  }
+
+  .enterprise-brand-title,
+  .enterprise-brand-subtitle,
+  .menu-title,
+  .module-group-toggle b,
+  .module-group-toggle em,
+  .module-items button:not(.active),
+  .selected-card.compact-selected-card,
+  .sidebar.modular-sidebar footer {
+    display: none;
+  }
+
+  .sidebar-brand.enterprise-brand {
+    padding: 10px;
+    place-items: center;
+  }
+
+  .sidebar-logo-enterprise {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+
+  .module-group-toggle {
+    grid-template-columns: 1fr;
+    place-items: center;
+  }
+
+  .module-items {
+    padding: 6px;
+  }
+
+  .module-items button {
+    justify-content: center;
+    padding: 8px;
+  }
+}
